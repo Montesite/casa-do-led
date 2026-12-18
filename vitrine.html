@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vitrine — Casa do Led</title>
+  <meta name="description" content="Vitrine online da Casa do Led — explore todo o catálogo com preços e disponibilidade em tempo real.">
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Open+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css?v=1.0">
+  <style>
+    :root { --header-h: 80px; }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      margin: 0;
+    }
+
+    #header {
+      height: var(--header-h);
+    }
+
+    #vitrineWrap {
+      position: fixed;
+      top: var(--header-h);
+      left: 0; right: 0; bottom: 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    #vitrineFrame {
+      width: 100%;
+      border: none;
+      display: block;
+      flex: 1;
+      min-height: 0;
+    }
+
+    #montesite-footer-badge {
+      flex-shrink: 0;
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER — fixo no topo, 80px -->
+<header id="header" class="scrolled">
+  <div class="header-inner">
+    <a href="index.html" class="logo">
+      <img src="images/logo.png" alt="Casa do Led" class="logo-img">
+    </a>
+    <nav id="navMenu">
+      <ul>
+        <li><a href="index.html#inicio">Início</a></li>
+        <li><a href="index.html#sobre">Sobre</a></li>
+        <li><a href="index.html#produtos">Produtos</a></li>
+        <li><a href="index.html#servicos">Serviços</a></li>
+        <li><a href="index.html#planos">Planos</a></li>
+        <li><a href="index.html#contato">Contato</a></li>
+      </ul>
+      <a href="vitrine.html" class="btn-header-vitrine btn-header-vitrine--active">
+        <i class="fas fa-store"></i> Vitrine
+      </a>
+      <a href="https://wa.me/5568996130111" class="btn-header-wpp" target="_blank" rel="noopener">
+        <i class="fab fa-whatsapp"></i> WhatsApp
+      </a>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- VITRINE — ocupa todo espaço restante -->
+<div id="vitrineWrap">
+  <iframe
+    id="vitrineFrame"
+    src="https://casadoled1.egestor.com.br/vitrine/"
+    title="Vitrine Casa do Led"
+    loading="eager">
+  </iframe>
+  <div id="montesite-footer-badge"></div>
+  <script src="https://api.montesite.com.br/functions/v1/get-footer-iframe"></script>
+</div>
+
+<script>
+  /* Mobile menu */
+  const menuToggle = document.getElementById('menuToggle');
+  const navMenu    = document.getElementById('navMenu');
+
+  menuToggle.addEventListener('click', () => {
+    const open = navMenu.classList.toggle('open');
+    menuToggle.classList.toggle('open', open);
+  });
+  navMenu.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navMenu.classList.remove('open');
+      menuToggle.classList.remove('open');
+    });
+  });
+
+  /* Altura dinâmica do iframe: 100vh - 80px (header) - 63px (badge) */
+  function calcFrame() {
+    const frame = document.getElementById('vitrineFrame');
+    const badge = document.getElementById('montesite-footer-badge');
+    const badgeH = badge ? (badge.offsetHeight || 63) : 63;
+    frame.style.height = (window.innerHeight - 80 - badgeH) + 'px';
+  }
+
+  window.addEventListener('resize', calcFrame, { passive: true });
+
+  /* Recalcula após badge carregar */
+  const badge = document.getElementById('montesite-footer-badge');
+  if (badge) {
+    new MutationObserver(calcFrame).observe(badge, { childList: true, subtree: true });
+  }
+  setTimeout(calcFrame, 800);
+  calcFrame();
+</script>
+</body>
+</html>
